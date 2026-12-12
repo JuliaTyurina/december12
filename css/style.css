@@ -1,0 +1,1113 @@
+/* ==========================================================================
+   1. Тема — меняется только этот блок
+   ========================================================================== */
+:root {
+    /* цвета */
+    --accent: #cfe3bf;        /* главный цвет: кнопки, метки (светлый тон) */
+    --text: #161616;          /* текст и темные элементы */
+    --muted: #8a8a8a;         /* подписи, второстепенное */
+    --surface: #f2f2f2;       /* плашки, поля, карточки */
+    --danger: #d9534f;        /* ошибки и «отменено» */
+    --bg: #ffffff;            /* фон страницы */
+
+    /* шрифты */
+    --font: 'Manrope', system-ui, sans-serif;
+    --font-head: 'Unbounded', var(--font);
+
+    /* размеры: всё считается от шага и радиуса */
+    --unit: 8px;              /* шаг отступов */
+    --radius: 20px;           /* скругление карточек */
+    --control: 44px;          /* высота полей ввода */
+
+    /* скорость анимаций */
+    --speed: 0.3s;
+    --animate-duration: 0.4s; /* для Animate.css */
+}
+
+/* Производные значения — вручную не меняются */
+:root {
+    --accent-light: color-mix(in srgb, var(--accent) 65%, white);   /* наведение */
+    --accent-strong: color-mix(in srgb, var(--accent) 55%, var(--text)); /* точка статуса «выполнено» */
+    --danger-soft: color-mix(in srgb, var(--danger) 12%, white);
+    --danger-light: color-mix(in srgb, var(--danger) 20%, white);
+    --line: color-mix(in srgb, var(--text) 10%, white);
+
+    --radius-sm: calc(var(--radius) * 0.7);
+    --control-sm: calc(var(--control) * 0.8);
+    --btn-h: calc(var(--unit) * 5);             
+    --btn-h-sm: calc(var(--unit) * 4);         
+    --header-h: calc(var(--unit) * 9);
+    --gap: calc(var(--unit) * 2);
+
+    --fs-h1: clamp(28px, calc(18px + 2.8vw), 52px);
+    --fs-h2: clamp(22px, calc(17px + 1.3vw), 32px);
+    --fs-h3: 17px;
+    --fs-logo: clamp(17px, calc(15px + 0.5vw), 20px);
+    --fs-body: 15px;
+    --fs-small: 13px;
+    --fs-caps: 11px;
+}
+
+/* ==========================================================================
+   2. Сброс
+   ========================================================================== */
+[hidden] {
+    display: none !important;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+    margin: 0;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   3. Базовые стили элементов
+   ========================================================================== */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    line-height: 1.5;
+}
+
+/* под открытым меню страница не прокручивается */
+body:has(.nav:popover-open) {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   4. Типографика
+   ========================================================================== */
+h1,
+h2,
+h3 {
+    margin-bottom: var(--gap);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+h1 {
+    font-family: var(--font-head);
+    font-size: var(--fs-h1);
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: var(--fs-h2);
+}
+
+h3 {
+    font-size: var(--fs-h3);
+    font-weight: 600;
+}
+
+p + p {
+    margin-top: var(--unit);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* подзаголовок страницы */
+h1 + p {
+    margin-bottom: calc(var(--unit) * 5);
+}
+
+/* мелкая подпись прописными */
+.caps {
+    font-size: var(--fs-caps);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   5. Раскладка
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--gap);
+}
+
+.main {
+    flex: 1;
+    padding-top: var(--gap);
+    padding-bottom: calc(var(--unit) * 6);
+}
+
+/* отступ между разделами страницы */
+.main section + section {
+    margin-top: calc(var(--unit) * 5);
+}
+
+/* главная: по центру заголовок, серый текст, две кнопки; ниже лента карточек */
+.hero {
+    padding: calc(var(--unit) * 5) 0 calc(var(--unit) * 4);
+    text-align: center;
+}
+
+.hero h1 {
+    max-width: 900px;
+    margin: 0 auto var(--gap);
+    overflow-wrap: anywhere;
+}
+
+.hero__lead {
+    max-width: 520px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: calc(var(--fs-body) + 2px);
+}
+
+.hero .actions {
+    justify-content: center;
+    margin-top: calc(var(--unit) * 4);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--unit) * 1.25);
+    margin-top: calc(var(--unit) * 2.5);
+}
+
+.cards {
+    display: grid;
+    gap: calc(var(--unit) * 1.5);
+}
+
+.footer {
+    padding: calc(var(--unit) * 3) 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--fs-small);
+}
+
+/* ==========================================================================
+   6. Шапка и меню
+   ========================================================================== */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap);
+    min-height: var(--header-h);
+}
+
+/* логотип: // Название */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--unit) * 1.25);
+    font-size: var(--fs-logo);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+}
+
+/* знак растет вместе с названием */
+.logo__icon {
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;
+    color: var(--text);
+}
+
+/* кнопка меню на телефоне */
+.burger {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    width: var(--control-sm);
+    height: var(--control-sm);
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    transition: background var(--speed);
+}
+
+.burger:hover {
+    background: var(--accent);
+}
+
+.burger span {
+    width: 16px;
+    height: 1.5px;
+    background: var(--text);
+}
+
+/* меню на телефоне — панель справа; скрывает и показывает браузер (popover) */
+.nav {
+    position: fixed;
+    inset: 0 0 0 auto;
+    flex-direction: column;
+    gap: calc(var(--unit) * 0.5);
+    width: min(80vw, 320px);
+    height: auto;
+    margin: 0;
+    padding: calc(var(--header-h) + var(--unit)) var(--gap) var(--gap);
+    border: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.nav:popover-open {
+    display: flex;
+    animation: nav-in var(--speed) ease;
+}
+
+@keyframes nav-in {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+/* затемнение страницы под открытым меню */
+.nav::backdrop {
+    background: rgba(22, 22, 22, 0.25);
+}
+
+.nav__close {
+    position: absolute;
+    top: calc((var(--header-h) - var(--control-sm)) / 2);
+    right: var(--gap);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-sm);
+    height: var(--control-sm);
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    transition: background var(--speed);
+}
+
+.nav__close:hover {
+    background: var(--accent);
+}
+
+.nav__link {
+    display: flex;
+    align-items: center;
+    gap: var(--unit);
+    min-height: var(--control-sm);
+    padding: 0 var(--gap);
+    border-radius: 999px;
+    font-size: var(--fs-caps);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background var(--speed);
+}
+
+.nav__link:hover,
+.nav__link--active {
+    background: var(--surface);
+}
+
+/* ==========================================================================
+   7. Компоненты
+   Наведение — светлее или в главный цвет, без затемнения
+   ========================================================================== */
+
+/* --- Иконки: icon('calendar') --- */
+.icon {
+    width: 1.2em;
+    height: 1.2em;
+    flex-shrink: 0;
+}
+
+/* --- Кнопки --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--unit);
+    min-height: var(--btn-h);
+    padding: 0 calc(var(--unit) * 2.5);
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--text);
+    font-size: var(--fs-caps);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background var(--speed), transform 0.15s;
+}
+
+.btn:hover {
+    background: var(--accent-light);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn--ghost {
+    background: var(--surface);
+}
+
+.btn--ghost:hover {
+    background: var(--accent);
+}
+
+.btn--danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.btn--danger:hover {
+    background: var(--danger-light);
+}
+
+.btn--small {
+    min-height: var(--btn-h-sm);
+    padding: 0 calc(var(--unit) * 1.75);
+}
+
+/* --- Формы --- */
+.form {
+    display: grid;
+    gap: calc(var(--unit) * 1.75);
+    max-width: 460px;
+}
+
+.form--wide {
+    max-width: none;
+}
+
+.field {
+    display: grid;
+    gap: calc(var(--unit) * 0.75);
+}
+
+.field__label {
+    color: var(--muted);
+    font-size: var(--fs-caps);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.field__input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    min-height: var(--control);
+    padding: 0 calc(var(--unit) * 2.25);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    transition: border-color var(--speed), box-shadow var(--speed);
+}
+
+.card .field__input {
+    background: var(--bg);
+}
+
+.field__input:hover {
+    border-color: var(--line);
+}
+
+/* активное поле подсвечено кольцом главного цвета */
+.field__input:focus {
+    outline: none;
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px var(--accent);
+}
+
+select.field__input {
+    padding-right: calc(var(--unit) * 5);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23161616' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right calc(var(--unit) * 2.25) center;
+}
+
+textarea.field__input {
+    min-height: calc(var(--control) * 2.5);
+    padding-top: calc(var(--unit) * 1.5);
+    padding-bottom: calc(var(--unit) * 1.5);
+    resize: vertical;
+}
+
+.field--error .field__input {
+    border-color: var(--danger);
+}
+
+.field__hint {
+    color: var(--muted);
+    font-size: var(--fs-small);
+}
+
+.field__error {
+    color: var(--danger);
+    font-size: var(--fs-small);
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--unit) * 1.25);
+    cursor: pointer;
+}
+
+.check input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--text);
+}
+
+.alert {
+    padding: calc(var(--unit) * 1.75) calc(var(--unit) * 2.25);
+    border-radius: var(--radius-sm);
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+/* --- Вход и регистрация: форма по центру --- */
+.auth {
+    max-width: 440px;
+    margin: calc(var(--unit) * 3) auto 0;
+}
+
+.auth__title {
+    font-size: var(--fs-h2);
+    text-align: center;
+}
+
+.auth .form {
+    margin-top: calc(var(--unit) * 3);
+}
+
+.auth .btn {
+    width: 100%;
+    margin-top: var(--unit);
+}
+
+.auth__switch {
+    margin-top: calc(var(--unit) * 3);
+    color: var(--muted);
+    font-size: var(--fs-small);
+    text-align: center;
+}
+
+.auth__switch a {
+    color: var(--text);
+    text-underline-offset: 3px;
+    transition: color var(--speed);
+}
+
+.auth__switch a:hover {
+    color: var(--muted);
+}
+
+/* --- Заголовок страницы с кнопкой --- */
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap);
+    margin-bottom: calc(var(--unit) * 3);
+}
+
+.page-head h1 {
+    margin: 0;
+    font-size: var(--fs-h2);
+}
+
+/* --- Отзыв в карточке --- */
+.review {
+    display: flex;
+    gap: var(--unit);
+    margin-top: var(--gap);
+    padding-top: var(--gap);
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.review-form {
+    display: grid;
+    gap: var(--unit);
+    margin-top: var(--gap);
+}
+
+.review-form textarea {
+    min-height: calc(var(--control) * 1.6);
+}
+
+.review-form .btn {
+    justify-self: start;
+}
+
+/* --- Смена статуса в таблице --- */
+.status-form {
+    display: grid;
+    gap: calc(var(--unit) * 0.75);
+    min-width: 180px;
+}
+
+.status-form .field__input {
+    min-height: var(--btn-h-sm);
+    font-size: var(--fs-small);
+}
+
+/* --- Загрузка: у нажатой кнопки aria-busy="true" и крутится значок --- */
+.btn[aria-busy="true"] {
+    opacity: 0.7;
+    pointer-events: none;
+    cursor: progress;
+}
+
+.btn[aria-busy="true"]::after {
+    content: '';
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- Карточки заявок --- */
+.card {
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius);
+}
+
+.card .badge {
+    position: absolute;
+    right: var(--gap);
+    top: var(--gap);
+}
+
+.card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--unit);
+}
+
+.card__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    row-gap: var(--gap);
+    padding: var(--gap);
+}
+
+.card__title {
+    margin: 0;
+}
+
+/* админка: клиент над свойствами, смена статуса внизу */
+.card__client {
+    margin: 0 0 var(--gap);
+}
+
+.card__actions {
+    margin-top: auto;
+    padding-top: var(--gap);
+    border-top: 1px solid var(--line);
+}
+
+.card__img {
+    aspect-ratio: 16/9;
+    border-radius: 8px;
+}
+
+.card__request {
+    width: 100%;
+}
+
+/* главная: витрина под лентой */
+.showcase {
+    margin-top: calc(var(--unit) * 5);
+}
+
+/* свойства: Дата — 12.12.2026 */
+.props {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: calc(var(--unit) * 0.75) var(--gap);
+    font-size: 14px;
+}
+
+.props dt {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--unit) * 0.75);
+    color: var(--muted);
+}
+
+/* --- Статусы: badge($status) выбирает класс сам --- */
+/* на серой карточке плашка белая */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--unit) * 0.75);
+    padding: calc(var(--unit) * 0.6) calc(var(--unit) * 1.5);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.card .badge:not(.badge--done):not(.badge--cancel) {
+    background: var(--bg);
+}
+
+.badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text);
+}
+
+.badge--work::before {
+    background: var(--muted);
+}
+
+.badge--done {
+    background: var(--accent);
+}
+
+.badge--done::before {
+    background: var(--accent-strong);
+}
+
+.badge--cancel {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.badge--cancel::before {
+    background: var(--danger);
+}
+
+/* --- Таблица админки --- */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: calc(var(--unit) * 1.5);
+    margin-bottom: var(--gap);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.table th,
+.table td {
+    padding: calc(var(--unit) * 1.75) calc(var(--unit) * 1.5);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.table th {
+    color: var(--muted);
+    font-size: var(--fs-caps);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: background var(--speed);
+}
+
+.table tbody tr:hover {
+    background: var(--surface);
+}
+
+/* --- Страницы списка --- */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--unit) * 0.75);
+    margin-top: calc(var(--unit) * 2.5);
+}
+
+.pagination a,
+.pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--control-sm);
+    height: var(--control-sm);
+    padding: 0 calc(var(--unit) * 1.5);
+    border-radius: 999px;
+    background: var(--surface);
+    text-decoration: none;
+    transition: background var(--speed);
+}
+
+.pagination a:hover {
+    background: var(--accent);
+}
+
+.pagination .is-current {
+    background: var(--text);
+    color: var(--bg);
+}
+
+/* --- Окно подтверждения: <form data-confirm="Текст?"> → <dialog> --- */
+.modal {
+    width: calc(100% - var(--gap) * 2);
+    max-width: 380px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.modal::backdrop {
+    background: rgba(22, 22, 22, 0.25);
+}
+
+.modal__box {
+    padding: calc(var(--unit) * 3.5);
+    background: var(--bg);
+    border-radius: var(--radius);
+}
+
+.modal__text {
+    font-size: var(--fs-h3);
+}
+
+.modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--unit);
+    margin-top: calc(var(--unit) * 3);
+}
+
+/* --- Уведомление: flash('Текст') --- */
+.toast {
+    position: fixed;
+    right: var(--gap);
+    bottom: var(--gap);
+    left: var(--gap);
+    z-index: 30;
+    padding: calc(var(--unit) * 1.75) calc(var(--unit) * 2.5);
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 14px;
+}
+
+/* --- Слайдер: листание на CSS, кнопки и автосмена — js/main.js --- */
+.slider {
+    position: relative;
+    max-width: 860px;
+}
+
+.slider__track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: var(--radius);
+}
+
+.slider__track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    scroll-snap-align: start;
+}
+
+.slider__btn {
+    position: absolute;
+    bottom: var(--gap);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-sm);
+    height: var(--control-sm);
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg);
+    transition: background var(--speed);
+}
+
+.slider__btn:hover {
+    background: var(--accent);
+}
+
+.slider__btn--prev {
+    right: calc(var(--gap) + var(--control-sm) + var(--unit));
+}
+
+.slider__btn--next {
+    right: var(--gap);
+}
+
+/* --- Лента карточек на главной: едет без остановки, на наведении замирает --- */
+.ribbon {
+    --card-w: 300px;
+    overflow: hidden;
+    /* края ленты плавно исчезают */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.ribbon__track {
+    display: flex;
+    gap: var(--gap);
+    width: max-content;
+    animation: ribbon 40s linear infinite;
+}
+
+.ribbon:hover .ribbon__track {
+    animation-play-state: paused;
+}
+
+@keyframes ribbon {
+    to {
+        transform: translateX(calc(-100% / 3 - var(--gap) / 3));
+    }
+}
+
+.ribbon__card {
+    flex: 0 0 var(--card-w);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.ribbon__card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* градиенты из цветов темы — подходят к любой теме */
+.ribbon__card--1 {
+    background:
+        radial-gradient(circle at 25% 20%, var(--accent) 0, transparent 55%),
+        radial-gradient(circle at 80% 85%, var(--accent-light) 0, transparent 50%),
+        var(--surface);
+}
+
+.ribbon__card--2 {
+    background: linear-gradient(165deg, var(--accent) 0%, var(--accent-light) 45%, var(--surface) 100%);
+}
+
+.ribbon__card--3 {
+    background:
+        radial-gradient(circle at 50% 110%, var(--accent) 0 30%, transparent 65%),
+        var(--surface);
+}
+
+.ribbon__card--4 {
+    background:
+        radial-gradient(circle at 100% 0%, var(--accent) 0, transparent 50%),
+        radial-gradient(circle at 0% 100%, var(--accent-light) 0, transparent 60%),
+        var(--surface);
+}
+
+.ribbon__card--5 {
+    background:
+        radial-gradient(ellipse at 0% 0%, var(--accent-light) 0, transparent 60%),
+        radial-gradient(ellipse at 100% 60%, var(--accent) 0, transparent 55%),
+        var(--surface);
+}
+
+.ribbon__card--6 {
+    background: linear-gradient(200deg, var(--surface) 20%, var(--accent) 100%);
+}
+
+/* слайдер-полоса в кабинете: во всю ширину и невысокий */
+.strip .slider {
+    max-width: none;
+}
+
+.strip .slider__slide {
+    aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 700px) {
+    .strip .slider__slide {
+        aspect-ratio: 3 / 1;
+    }
+}
+
+/* --- Пустой список --- */
+.empty {
+    padding: calc(var(--unit) * 6) calc(var(--unit) * 2.5);
+    text-align: center;
+    color: var(--muted);
+}
+
+/* --- Подпись иконки на витрине ui.php --- */
+.chip-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--unit) * 0.75);
+    padding: calc(var(--unit) * 0.75) calc(var(--unit) * 1.5);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: var(--fs-small);
+}
+
+/* ==========================================================================
+   8. Совместимость и доступность
+   ========================================================================== */
+
+/* браузеры без color-mix: готовые оттенки */
+@supports not (color: color-mix(in srgb, red, blue)) {
+    :root {
+        --accent-light: #e0edd6;
+        --accent-strong: #7f9a6b;
+        --danger-soft: #fbeceb;
+        --danger-light: #f7dcdb;
+        --line: #e8e8e8;
+    }
+}
+
+/* анимации отключены в системе — сайт без движения */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==========================================================================
+   9. Адаптив: телефон — по умолчанию, планшет от 700px, компьютер от 1200px
+   ========================================================================== */
+@media (min-width: 700px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .toast {
+        left: auto;
+        max-width: 380px;
+    }
+
+    /* меню в строку */
+    .burger {
+        display: none;
+    }
+
+    /* меню в строку: всегда видно, popover не нужен */
+    .nav {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        padding: 0;
+        background: none;
+        overflow: visible;
+    }
+
+    .nav__close {
+        display: none;
+    }
+}
+
+@media (min-width: 1200px) {
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero {
+        padding: calc(var(--unit) * 10) 0 calc(var(--unit) * 6);
+    }
+
+    .ribbon {
+        --card-w: 580px;
+    }
+}
